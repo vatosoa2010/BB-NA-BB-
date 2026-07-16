@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour Tanjona ❤️</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:Arial, sans-serif;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+background:linear-gradient(-45deg,#120014,#4a002e,#1b0033,#000);
+background-size:400% 400%;
+animation:bg 12s infinite;
+}
+
+
+@keyframes bg{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+.page{
+
+display:none;
+max-width:500px;
+padding:30px;
+animation:show 1s;
+
+}
+
+
+.active{
+
+display:block;
+
+}
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+h1{
+
+font-size:35px;
+
+}
+
+
+p{
+
+font-size:20px;
+line-height:1.6;
+
+}
+
+
+button{
+
+background:#ff4f91;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:30px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+.heart{
+
+position:absolute;
+top:-20px;
+font-size:25px;
+animation:fall linear forwards;
+
+}
+
+
+@keyframes fall{
+
+to{
+
+transform:translateY(110vh);
+opacity:0;
+
+}
+
+}
+
+
+
+.star{
+
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:shine 2s infinite alternate;
+
+}
+
+
+@keyframes shine{
+
+from{
+opacity:0.2;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="page active" id="p1">
+
+<h1>💌 Bonjour chou ❤️</h1>
+
+<p>
+Coucou Tanjona 🫶<br><br>
+
+J'espère que tu as bien dormi.<br>
+
+J'avais envie de te laisser un petit message pour commencer ta journée avec un sourire ❤️
+</p>
+
+<h2>Tu as bien dormi ? 🥺</h2>
+
+
+<button onclick="next('oui')">
+Oui ❤️
+</button>
+
+
+<button onclick="next('non')">
+Non 🥺
+</button>
+
+
+</div>
+
+
+
+
+<div class="page" id="oui">
+
+<h1>🥰 Ça me fait plaisir</h1>
+
+<p>
+
+Je suis contente que tu aies bien dormi Tanjona ❤️<br><br>
+
+J'espère que ta journée sera belle.<br>
+
+Garde ton sourire et prends soin de toi 🫶
+
+</p>
+
+<button onclick="next('fin')">
+Continuer 💌
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="page" id="non">
+
+
+<h1>🥺 Oh non...</h1>
+
+<p>
+Pourquoi tu n'as pas bien dormi ?
+</p>
+
+
+<button onclick="next('fatigue')">
+J'étais fatigué 😴
+</button>
+
+
+<button onclick="next('triste')">
+J'avais quelque chose en tête 💭
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="page" id="fatigue">
+
+
+<h1>🫶 Ça va aller</h1>
+
+
+<p>
+
+Repose-toi bien aujourd'hui Tanjona ❤️<br><br>
+
+J'espère que ta journée sera meilleure.<br>
+
+Prends soin de toi 🥺
+
+</p>
+
+
+<button onclick="next('fin')">
+Mon message 💌
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="page" id="triste">
+
+
+<h1>🤍 Je pense à toi</h1>
+
+
+<p>
+
+Même si tu n'as pas passé une bonne nuit, j'espère que ta journée sera plus douce ❤️<br><br>
+
+Garde courage Tanjona, ça va aller 🫶
+
+</p>
+
+
+<button onclick="next('fin')">
+Mon message 💌
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="page" id="fin">
+
+
+<h1>❤️ Pour toi Tanjona</h1>
+
+
+<p>
+
+Passe une très bonne journée mon chou 🫶<br><br>
+
+Prends soin de toi, mange bien et n'oublie pas de sourire ❤️<br><br>
+
+Je t'envoie plein de bisous 😘<br><br>
+
+— Vatosoa ❤️
+
+</p>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function next(id){
+
+document.querySelector(".active").classList.remove("active");
+
+document.getElementById(id).classList.add("active");
+
+}
+
+
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},8000);
+
+}
+
+
+setInterval(heart,400);
+
+
+
+
+for(let i=0;i<80;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
